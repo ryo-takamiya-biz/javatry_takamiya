@@ -38,31 +38,8 @@ public class TicketBooth {
     // private static final int FOUR_DAY_PRICE = 22400;
     // done takamiya コピペミスっぽい、正しい仕様の7400を設定しましょう by jflute (2026/10/13)
     // private static final int NIGHT_ONLY_TWO_DAY_PRICE = 7400;
-    // TODO takamiya けっこうな重要人物なので、ファイル独立して、使いやすく、見つけやすくしましょう by jflute (2026/11/17)
-    public enum TicketType {
-        // #1on1: enumは、インスタンスの存在そのものがユニークキー (2026/10/28)
-        ONE_DAY(7400, 1, AllowedEntryTimeType.ALL_DAY),
-        TWO_DAY(13200, 2, AllowedEntryTimeType.ALL_DAY),
-        FOUR_DAY(22400, 4, AllowedEntryTimeType.ALL_DAY),
-        NIGHT_ONLY_TWO_DAY(7400, 2, AllowedEntryTimeType.NIGHT);
-
-        private final int price;
-        private final int maxEntryCount;
-        private final AllowedEntryTimeType allowedEntryTimeType;
-
-        TicketType(int price, int maxEntryCount, AllowedEntryTimeType allowedEntryTimeType) {
-            this.price = price;
-            this.maxEntryCount = maxEntryCount;
-            this.allowedEntryTimeType = allowedEntryTimeType;
-        }
-
-        public int getPrice() { return price; }
-
-        public int getMaxEntryCount() { return maxEntryCount; }
-
-        public AllowedEntryTimeType getAllowedEntryTimeType() { return allowedEntryTimeType; }
-    }
-
+    // TODO done takamiya けっこうな重要人物なので、ファイル独立して、使いやすく、見つけやすくしましょう by jflute (2026/11/17)
+    // TicketType.java に独立させた
     public enum AllowedEntryTimeType {
         // #1on1: minutesのこと考えたら、最初からLocalTimeでGood (2026/10/28)
         ALL_DAY(LocalTime.of(9, 0), LocalTime.of(21, 0)),
@@ -126,22 +103,23 @@ public class TicketBooth {
     // * @throws TicketShortMoneyException 買うのに金額が足りなかったら
     // */
     // done takamiya $returnになってる。@returnが正しい。 by jflute (2026/10/13)
-    // TODO takamiya @returnがもうチケットクラスじゃなくてresult by jflute (2026/11/17)
+    // TODO done takamiya @returnがもうチケットクラスじゃなくてresult by jflute (2026/11/17)
     /**
      * Buy one-day passport, method for park guest.
      * @param handedMoney The money (amount) handed over from park guest. (NotNull, NotMinus)
      * @throws TicketSoldOutException When ticket in booth is sold out.
      * @throws TicketShortMoneyException When the specified money is short for purchase.
-     * @return チケットクラス
+     * @return チケット購入結果
      */
     public TicketBuyResult buyOneDayPassport(Integer handedMoney) {
         // done takamiya "allDay", "night" はハードコードの文字列ではなく... by jflute (2026/10/13)
         // せめて、static final な定数にしましょう。スペルミスによる間違いも防ぎたいし、
         // リファクタリングでallDay, nightの中身の文字列を直す時も、何ヶ所も修正しなくても済むように。
-        // TODO takamiya TicketType.ONE_DAYのところは変数に出してONE_DAYが一箇所になるようにしてみましょう by jflute (2026/11/17)
+        // TODO done takamiya TicketType.ONE_DAYのところは変数に出してONE_DAYが一箇所になるようにしてみましょう by jflute (2026/11/17)
         // TODO takamiya 修行++: oneDayQuantity の登場が一回で済むようにしたい by jflute (2026/11/17)
-        oneDayQuantity = doBuyPassport(handedMoney, oneDayQuantity, TicketType.ONE_DAY);
-        return createTicketBuyResult(TicketType.ONE_DAY, handedMoney);
+        TicketType ticketType = TicketType.ONE_DAY;
+        oneDayQuantity = doBuyPassport(handedMoney, oneDayQuantity, ticketType);
+        return createTicketBuyResult(ticketType, handedMoney);
     }
 
     // #1on1: twoDay以降もJavaDocが入っていてGood (2026/10/13)
@@ -156,8 +134,9 @@ public class TicketBooth {
     */
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
         // done takamiya TicketBuyResultの行も、再利用をどうにかしたいところ by jflute (2026/10/13)
-        twoDayQuantity = doBuyPassport(handedMoney, twoDayQuantity, TicketType.TWO_DAY);
-        return createTicketBuyResult(TicketType.TWO_DAY, handedMoney);
+        TicketType ticketType = TicketType.TWO_DAY;
+        twoDayQuantity = doBuyPassport(handedMoney, twoDayQuantity, ticketType);
+        return createTicketBuyResult(ticketType, handedMoney);
     }
 
     /**
@@ -168,8 +147,9 @@ public class TicketBooth {
      * @return チケット購入結果
      */
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
-        fourDayQuantity = doBuyPassport(handedMoney, fourDayQuantity, TicketType.FOUR_DAY);
-        return createTicketBuyResult(TicketType.FOUR_DAY, handedMoney);
+        TicketType ticketType = TicketType.FOUR_DAY;
+        fourDayQuantity = doBuyPassport(handedMoney, fourDayQuantity, ticketType);
+        return createTicketBuyResult(ticketType, handedMoney);
     }
     // #1on1: $関数で切り出す時の基準は？ (見方を変えれば1行だけ) (2026/10/28)
     // 基本: コードの見た目が同じだからというよりかは、意味が同じだから切り出す
@@ -195,13 +175,9 @@ public class TicketBooth {
      * @return チケット購入結果
      */
     public TicketBuyResult buyNightOnlyTwoDayPassport(Integer handedMoney) {
-        nightOnlyTwoDayQuantity = doBuyPassport(handedMoney, nightOnlyTwoDayQuantity, TicketType.NIGHT_ONLY_TWO_DAY);
-        return createTicketBuyResult(TicketType.NIGHT_ONLY_TWO_DAY, handedMoney);
-    }
-
-    // TODO takamiya createResultはdoBuyの下に持っていきましょう by jflute (2026/11/17)
-    private TicketBuyResult createTicketBuyResult(TicketType ticketType, Integer handedMoney) {
-        return new TicketBuyResult(new Ticket(ticketType), handedMoney);
+        TicketType ticketType = TicketType.NIGHT_ONLY_TWO_DAY;
+        nightOnlyTwoDayQuantity = doBuyPassport(handedMoney, nightOnlyTwoDayQuantity, ticketType);
+        return createTicketBuyResult(ticketType, handedMoney);
     }
 
     // done takamiya publicのbuyとprivateのbuyを区別するテクニック by jflute (2026/10/13)
@@ -223,6 +199,17 @@ public class TicketBooth {
             salesProceeds = price;
         }
         return quantity;
+    }
+
+    // TODO done takamiya createResultはdoBuyの下に持っていきましょう by jflute (2026/11/17)
+    private TicketBuyResult createTicketBuyResult(TicketType ticketType, Integer handedMoney) {
+        Ticket ticket = new Ticket(ticketType);
+        int change = calculateChange(handedMoney, ticket);
+        return new TicketBuyResult(ticket, change);
+    }
+
+    private int calculateChange(Integer handedMoney, Ticket ticket) {
+        return handedMoney - ticket.getDisplayPrice();
     }
 
     public static class TicketSoldOutException extends RuntimeException {

@@ -19,6 +19,7 @@ import java.time.LocalTime;
 
 import org.docksidestage.bizfw.basic.buyticket.Ticket;
 import org.docksidestage.bizfw.basic.buyticket.TicketBooth;
+import org.docksidestage.bizfw.basic.buyticket.TicketType;
 import org.docksidestage.bizfw.basic.buyticket.TicketBooth.TicketShortMoneyException;
 import org.docksidestage.bizfw.basic.buyticket.TicketBuyResult;
 import org.docksidestage.unit.PlainTestCase;
@@ -209,7 +210,7 @@ public class Step05ClassTest extends PlainTestCase {
         // #1on1: $TicketからTicketTypeがまだ取れないのでいったんALL_DAY追加で... (2026/10/28)
         // $ただ将来、微妙な違いのtwoDayが出てきた時に判定が曖昧になるので理想的にはTicketType。
         // done takamiya TicketTypeによる判定をやってみてください by jflute (2026/10/28)
-        if (ticket.getTicketType() == TicketBooth.TicketType.TWO_DAY) {
+        if (ticket.getTicketType() == TicketType.TWO_DAY) {
             log("two-day passport");
         } else {
             log("other");
@@ -294,6 +295,7 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_yourSuperJavaDoc() {
         // your confirmation code here
+        // JavaDoc を日本語で統一
     }
 
     // ===================================================================================
