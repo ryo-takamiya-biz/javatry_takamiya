@@ -38,8 +38,12 @@ public class TicketBooth {
     // private static final int FOUR_DAY_PRICE = 22400;
     // done takamiya コピペミスっぽい、正しい仕様の7400を設定しましょう by jflute (2026/10/13)
     // private static final int NIGHT_ONLY_TWO_DAY_PRICE = 7400;
-    // TODO done takamiya けっこうな重要人物なので、ファイル独立して、使いやすく、見つけやすくしましょう by jflute (2026/11/17)
+    // done takamiya けっこうな重要人物なので、ファイル独立して、使いやすく、見つけやすくしましょう by jflute (2026/11/17)
     // TicketType.java に独立させた
+    // TODO takamiya もうこちら AllowedEntryTimeType も独立ファイルでOK by jflute (2026/12/01)
+    // $TicketType.javaに入れるのか？独立ファイルにするのか？
+    // デフォルト独立ファイルと考えてOK。
+    // 重要度が低いもの、隠れてても良いもののとき初めてインナークラスを検討くらいでOK。
     public enum AllowedEntryTimeType {
         // #1on1: minutesのこと考えたら、最初からLocalTimeでGood (2026/10/28)
         ALL_DAY(LocalTime.of(9, 0), LocalTime.of(21, 0)),
@@ -103,7 +107,7 @@ public class TicketBooth {
     // * @throws TicketShortMoneyException 買うのに金額が足りなかったら
     // */
     // done takamiya $returnになってる。@returnが正しい。 by jflute (2026/10/13)
-    // TODO done takamiya @returnがもうチケットクラスじゃなくてresult by jflute (2026/11/17)
+    // done takamiya @returnがもうチケットクラスじゃなくてresult by jflute (2026/11/17)
     /**
      * Buy one-day passport, method for park guest.
      * @param handedMoney The money (amount) handed over from park guest. (NotNull, NotMinus)
@@ -115,7 +119,7 @@ public class TicketBooth {
         // done takamiya "allDay", "night" はハードコードの文字列ではなく... by jflute (2026/10/13)
         // せめて、static final な定数にしましょう。スペルミスによる間違いも防ぎたいし、
         // リファクタリングでallDay, nightの中身の文字列を直す時も、何ヶ所も修正しなくても済むように。
-        // TODO done takamiya TicketType.ONE_DAYのところは変数に出してONE_DAYが一箇所になるようにしてみましょう by jflute (2026/11/17)
+        // done takamiya TicketType.ONE_DAYのところは変数に出してONE_DAYが一箇所になるようにしてみましょう by jflute (2026/11/17)
         // TODO takamiya 修行++: oneDayQuantity の登場が一回で済むようにしたい by jflute (2026/11/17)
         TicketType ticketType = TicketType.ONE_DAY;
         oneDayQuantity = doBuyPassport(handedMoney, oneDayQuantity, ticketType);
@@ -201,7 +205,7 @@ public class TicketBooth {
         return quantity;
     }
 
-    // TODO done takamiya createResultはdoBuyの下に持っていきましょう by jflute (2026/11/17)
+    // done takamiya createResultはdoBuyの下に持っていきましょう by jflute (2026/11/17)
     private TicketBuyResult createTicketBuyResult(TicketType ticketType, Integer handedMoney) {
         Ticket ticket = new Ticket(ticketType);
         int change = calculateChange(handedMoney, ticket);
@@ -209,6 +213,8 @@ public class TicketBooth {
     }
 
     private int calculateChange(Integer handedMoney, Ticket ticket) {
+        // TODO takamiya displayPriceでお釣り計算よりは、ticketTypeのpriceの方が無難かな by jflute (2026/12/01)
+        // 表示価格という役割の話、購入価格という今はない概念の話。
         return handedMoney - ticket.getDisplayPrice();
     }
 

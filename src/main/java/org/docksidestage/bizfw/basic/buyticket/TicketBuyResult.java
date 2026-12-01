@@ -33,7 +33,7 @@ public class TicketBuyResult {
     //                                                                         Constructor
     //                                                                         ===========
     public TicketBuyResult(Ticket ticket, int change) {
-        // TODO done takamiya お釣りの計算は、ここじゃなくてTicketBoothが無難かなと by jflute (2026/11/17)
+        // done takamiya お釣りの計算は、ここじゃなくてTicketBoothが無難かなと by jflute (2026/11/17)
         // お釣りの計算もれっきとしたビジネスロジックなので、もうちょい目立たせたい。
         // 目立たない理由:
         // o Constructorでロジックは入れない慣習がある (読み手がConstructorにあるって思わない)

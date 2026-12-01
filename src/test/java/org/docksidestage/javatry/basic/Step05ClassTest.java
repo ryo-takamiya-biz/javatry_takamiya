@@ -285,7 +285,7 @@ public class Step05ClassTest extends PlainTestCase {
         // #1on1: 一緒にコード見てリファクタリング箇所はとぅどぅにした (2026/11/17)
     }
 
-    // TODO jflute 次回1on1ここから (2026/11/17)
+    // done jflute 次回1on1ここから (2026/11/17)
     /**
      * Write intelligent JavaDoc comments seriously on the public classes/constructors/methods of the Ticket class. <br>
      * (Ticketクラスのpublicなクラス/コンストラクター/メソッドに、気の利いたJavaDocコメントを本気で書いてみましょう) <br>
@@ -296,6 +296,12 @@ public class Step05ClassTest extends PlainTestCase {
     public void test_class_moreFix_yourSuperJavaDoc() {
         // your confirmation code here
         // JavaDoc を日本語で統一
+        
+        // #1on1: "本気で書いてみましょう", 本気で書いたことない人が正しく省略できると思えない話 (2026/12/01)
+        // 何事でも通じる話。一度、本気で体験したことがあるか？
+        // AIでコメントの価値が上がったかも!?
+        // AIに良いコメントを残してもらうことも可能に。
+        // そのために、人間がコメント期待値を知らないといけない。
     }
 
     // ===================================================================================
